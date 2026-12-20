@@ -1,0 +1,172 @@
+STICKER BOT PESSOAL - GUIA RAPIDO
+
+REQUISITOS
+1. Windows 10/11.
+2. Node.js 20 ou superior: https://nodejs.org/
+3. FFmpeg instalado e disponivel no PATH.
+4. yt-dlp instalado e disponivel no PATH.
+
+INSTALACAO
+1. Extraia a pasta para um local simples, por exemplo C:\StickerBot.
+2. Instale o Node.js 20 ou superior.
+3. Instale FFmpeg e yt-dlp e confirme que os comandos funcionam no Prompt:
+   node -v
+   ffmpeg -version
+   yt-dlp --version
+4. Clique duas vezes em INICIAR.bat.
+5. Na primeira execucao, aguarde o npm instalar as dependencias.
+6. Leia o QR Code com WhatsApp > Dispositivos conectados > Conectar dispositivo.
+
+COMANDOS NO WHATSAPP
+!ajuda
+!s ou !sticker: envie imagem com a legenda !s ou responda a uma imagem/video/GIF com !s.
+!sa: figurinha COM SOM nativa (até 15s). Envie um vídeo com a legenda !sa ou responda a um vídeo com !sa. !sa NOME salva como !NOME. !sa modo troca o formato (134/direto).
+!baixar LINK: baixa link compativel de Pinterest, TikTok, Instagram Reels ou X. Depois responda a midia enviada com !s.
+!mensagens: podio de quem mais manda mensagem no grupo.
+!ranking: podio de quem mais pede figurinha/download no grupo.
+!novidades: o que mudou na ultima versao do bot.
+!atualizacoes: as ultimas versoes do bot.
+!salvar NOME: salva uma figurinha personalizada e cria um comando próprio. Exemplo: responda a uma imagem com !salvar gato; depois use !gato.
+!listar: lista os comandos personalizados.
+!NOME: envia a figurinha personalizada cadastrada.
+
+OBSERVACOES IMPORTANTES
+- QR code nao aparece / "conectando" eterno (erro 405): o WhatsApp recusa versao velha. O bot
+  busca a versao mais nova do WhatsApp Web sozinho ao ligar e se identifica como Windows Chrome.
+  Se mesmo assim travar, a tela mostra o erro e o bot espera cada vez mais entre tentativas.
+- No PC, o computador precisa ficar ligado e o terminal aberto enquanto o bot estiver em uso.
+  O bot abre sozinho ao entrar no Windows. Para desativar: Win+R, shell:startup, apague o atalho Acervo.
+  Para rodar 24h sem o PC, use uma VPS com Ubuntu (a Oracle gratis nao aceita mais CPF no Brasil): NUVEM-ORACLE.md, passo 3 em diante.
+- A sessão do WhatsApp fica na pasta "sessao". Nao compartilhe essa pasta.
+- Baileys e uma integracao nao oficial com WhatsApp Web. Pode parar de funcionar se o WhatsApp mudar o protocolo e pode haver risco de restricoes na conta. Use por sua conta e risco; prefira testar com uma conta secundaria.
+- Links de redes sociais nem sempre baixam: contas privadas, conteudo com restricao, login, mudancas da plataforma e bloqueios podem impedir.
+- O bot baixa somente links publicos e permitidos. Respeite direitos autorais e termos das plataformas.
+- Videos longos sao cortados nos primeiros 6 segundos para criar figurinha animada.
+- Este primeiro pacote e uma base funcional, mas nao foi possivel testar a conexao com sua conta/WhatsApp daqui.
+
+TELA DO TERMINAL
+- O desenho em dot art e gerado automaticamente a partir de assets/logo.png.
+- Tema: escuro (padrao, logo branco) ou claro (fundo branco, tinta azul). Troque em src/ui.js (TEMA) ou antes de abrir:
+  set ACERVO_TEMA=claro
+- Previa sem conectar no WhatsApp: node scripts/previa-tela.mjs   (com QR: --qr)
+- A tela nunca mostra numero, nome de contato ou texto das mensagens.
+
+OUTRAS PESSOAS
+- Quem conversa com voce (privado ou grupo) pode usar: !ajuda, !s, !sa e !baixar.
+- So voce usa: !salvar, !listar, !NOME e os ajustes do !sa (NOME, modo, capturar).
+- Anti-flood: 10 comandos por pessoa a cada 60s e no maximo 8 pedidos na fila por pessoa.
+- Filas: figurinhas (3 por vez, ate 20 esperando) e downloads (2 por vez, ate 8 esperando). Seus pedidos furam a fila.
+- Quem precisa esperar recebe a posicao na fila.
+- Cota: cada pessoa faz 15 figurinhas a cada 10 min e 5 com som a cada 60 min. Quem passar
+  continua sendo atendido, mas vai pra fila de espera, atras dos pedidos de todo mundo.
+- Tudo isso se ajusta em src/config.js (outrasPessoas: false volta a ser so voce).
+- O visual das mensagens (assinatura e rostinhos) fica em src/voice.js.
+
+DOWNLOADS COM RESTRICAO (+18 / conteudo sensivel)
+- So baixam com login. Exporte os cookies de uma conta no formato "cookies.txt" (Netscape)
+  com uma extensao de navegador e salve como cookies.txt na pasta do bot.
+- Os downloads de todo mundo passam a sair por essa conta: prefira uma conta secundaria,
+  porque muito download automatico pode fazer a plataforma limitar a conta.
+- cookies.txt ja esta no .gitignore (nunca suba esse arquivo).
+- Qualidade: o bot pega a melhor versao do video que caiba em ~60 MB, ate 1080p, de
+  preferencia H.264/AAC (o formato que todo celular toca), mesmo que o HEVC tenha resolucao
+  um pouco maior: assim nao precisa converter e o arquivo fica bem mais leve. Se vier em outro formato
+  (HEVC do TikTok, VP9...), converte pra H.264 com qualidade alta antes de mandar.
+- X/Twitter: mesmo sem cookies, se o yt-dlp falhar o bot tenta outra API do yt-dlp e
+  depois o FxTwitter (api.fxtwitter.com), que pega post sensivel sem login. So o link
+  do post vai pra la.
+
+TAMANHO DAS FIGURINHAS
+- Prioridade: 1) imagem nitida (qualidade 50+ se der); 2) animacao lisa (fps do video, ate 24);
+  3) duracao; 4) tamanho. Sempre ate 1 MB (teto do WhatsApp: acima disso chega "nao disponivel").
+- Fica leve (animada ate 500 KB) quando da com qualidade boa. Se nao der, usa mais espaco
+  (ate 1 MB) em vez de estragar a imagem ou cortar o video.
+- Video longo/agitado que nem assim cabe: tira o granulado, baixa o fps (18, depois 15),
+  encurta a animacao e so no fim suaviza a imagem (antes suavizava primeiro e saia borrada).
+- Rapido: uma amostra de 2 s estima o tamanho e o bot pula direto pro nivel que cabe,
+  testando varias qualidades ao mesmo tempo (um nucleo do PC cada).
+- Ajuste em FIGURINHA (src/config.js) e ANIM_QUALITY_MIN / ANIM_FPS_MIN (src/index.js).
+
+COMANDOS
+- Maiuscula e acento nao importam: !Baixar, !BAIXAR, !Sa, !Sá, "! s" funcionam igual.
+
+AVISOS AUTOMATICOS
+- Ao ligar: "voltei". Ao fechar (Ctrl+C ou fechar a janela): "vou dar uma pausa".
+- So vao para grupos com 5+ pedidos nas ultimas 24h (conta salva em estado.json).
+- O mesmo aviso nao se repete em menos de 30 min. Ajuste ou desligue em src/config.js (AVISOS).
+
+FIGURINHAS RECENTES
+- Como o bot usa seu numero, o WhatsApp colocaria as figurinhas do bot nas SUAS recentes.
+- Alguns segundos depois de cada envio, o bot pede para seus aparelhos tirarem aquela
+  figurinha das recentes (mesma acao de "remover" que voce faz segurando a figurinha).
+- Suas proprias figurinhas nao sao tocadas. Desligue em src/config.js (RECENTES).
+
+COMANDO EDITADO
+- Errou o comando? Edite a mensagem: o bot usa a ULTIMA versao editada (espera 3 s
+  depois da ultima edicao) e so roda se virou um comando valido (!s, !sa, !baixar, !NOME...).
+- Se o comando original ja tinha dado certo, editar nao faz o bot repetir.
+- Vale por 15 min, o mesmo prazo que o WhatsApp da para editar.
+
+RANKINGS (!mensagens e !ranking)
+- !mensagens (ou !msgs): podio de quem mais manda mensagem no grupo, com TODO mundo
+  em ordem, de quem mais manda ate quem menos (topMensagens em RANKING muda isso).
+- !ranking: podio de quem mais pede figurinha, figurinha com som e download.
+- Cada pessoa vem marcada com @ (marcar: false em RANKING = so o nome, sem notificar).
+- Top 3 com medalha, o resto com ✦, percentual de cada um e o total do grupo no fim.
+- Cada grupo tem o proprio historico, separado. O grupo principal ("grupoPrincipal" no config.local.json,
+  RANKING em src/config.js) e lido primeiro; qualquer outro grupo comeca a ser lido
+  inteiro na primeira vez que alguem usar um comando do bot nele, e o podio ja fica
+  pronto quando pedirem (outrosGrupos: false = so o principal).
+- Historico antigo: pedir historico ao celular faz aparecer "sincronizando" nele, entao o
+  bot SO faz isso logo depois que voce conecta pelo QR code (nessa hora o celular tambem
+  manda o historico dele de uma vez). No resto do tempo ele so conta as mensagens novas,
+  sem mexer no celular. O podio mostra "contando desde DD/MM" ou "conversa inteira".
+- Quer ler o historico antigo de um grupo agora? Mande "!ranking atualizar" nele (so voce):
+  o bot pede ao celular, 50 mensagens por vez, e o celular mostra "sincronizando".
+  Progresso na linha "ranking" da tela.
+- Historico compartilhado pelo admin: quando alguem adiciona voce num grupo com
+  "compartilhar mensagens recentes" ligado, o WhatsApp manda um pacote com essas mensagens.
+  O bot abre o pacote, conta tudo e continua lendo o que veio antes pelo celular.
+  So chega na hora em que voce e adicionado (nao vale para grupos em que voce ja esta).
+- Mensagem = texto, foto, video, audio, figurinha... Nao contam: reacoes, edicoes,
+  mensagens apagadas e as respostas do proprio bot.
+- Pedido = !s, !sticker, !figurinha, !sa e !baixar (mesmo os que deram erro).
+- Cada mensagem conta uma vez so. Pedido corrigido por edicao tambem conta.
+- No privado, so voce usa (mostra o grupo principal).
+- Fica salvo em ranking.json (tem nomes: nao compartilhe, ja esta no .gitignore).
+
+NOVIDADES E ATUALIZACOES
+- !novidades: o que mudou na ultima versao.
+- !atualizacoes: as 3 ultimas versoes. "!atualizacoes tudo" mostra todas.
+- Versao nova: ponha no topo da lista em src/novidades.js e mude "version" no package.json.
+- Numeracao: cada atualizacao sobe 0.1; depois de x.9 vem (x+1).0 (1.9 -> 2.0, 2.9 -> 3.0).
+
+VERSOES
+3.7  INICIAR.bat: se o bot cair, liga de novo em 30 s sem avisar os grupos; trava contra abrir dois ao mesmo tempo; abre junto com o Windows (atalho na pasta Inicializar)
+3.6  assinatura das figurinhas em versalete unicode: ᴀᴄᴇʀᴠᴏ ♬.ᐟ
+3.5  pronto pra rodar 24h num servidor Linux (Oracle Cloud gratis): ffmpeg/yt-dlp pelo PATH, log em linhas sem terminal (pm2), reinicio silencioso sem despedida. Passo a passo: NUVEM-ORACLE.md
+3.4  figurinha animada: compressao mais eficiente (compression_level 4, ~25% menor); pra caber baixa a qualidade (ate 20) e o fps antes de suavizar. !sa de 15 s: 8 fps borrado -> 10-12 fps nitido, sempre <= 1 MB
+3.3  !sa: animacao dura o video inteiro (antes encurtava e repetia enquanto o audio seguia); pra caber baixa fps e suaviza, encurtar so em ultimo caso
+3.2  !baixar mais rapido: prefere H.264 (TikTok mandava HEVC, convertia e saia ~3x maior), baixa em pedacos paralelos, 2 downloads por vez
+3.1  figurinha mais nitida (nao borra mais pra caber), compressao ~2x mais rapida (!sa ate 4x), limite bem mais folgado (10 comandos/min, 15 figurinhas/10 min)
+3.0  bot voltou a receber os comandos (status dos contatos travavam a fila do WhatsApp); comando mandado durante a reconexao tambem e atendido
+2.9  figurinha nao trava mais esperando a contagem do ranking
+2.8  conexao: versao do WhatsApp Web sempre atual e navegador Windows (QR nao aparecia, erro 405)
+2.7  figurinha animada sem travar (min. 15 fps) e com qualidade melhor, ate 1 MB
+2.6  !baixar na melhor qualidade que cabe (ate 1080p), video sempre compativel
+2.5  pessoas marcadas com @ nos podios
+2.4  leitura do historico mais espacada; empate em ordem alfabetica
+2.3  !mensagens lista todo mundo, de quem mais manda ate quem menos
+2.2  historico compartilhado pelo admin ao adicionar voce no grupo entra nos podios
+2.1  historico inteiro de todo grupo onde o bot e usado; !novidades (ultima versao)
+2.0  !mensagens e !ranking com podio, historico separado por grupo, !atualizacoes
+1.9  !ranking do grupo principal (conversa inteira)
+1.8  comando editado vale; versao na tela; reinicio de manutencao silencioso
+1.7  figurinha no maximo 1 MB (acabou o "nao disponivel" / "pesada demais")
+1.6  cota por pessoa (5 figurinhas / 5 com som), quem passa vai pra fila de espera
+1.5  fila nao trava mais com pedido parado; erros tecnicos em erros.log
+1.4  animacao com o fps do video (ate 24), sem ficar travada
+1.3  figurinha com som ate 15 s
+1.2  compressao ~3x mais rapida
+1.1  compressao automatica (figurinha leve), comando com maiuscula/acento, download do X
+1.0  primeira versao

@@ -1,0 +1,23 @@
+# --- NUNCA subir: login do WhatsApp (quem tiver esses arquivos entra no seu número) ---
+sessao/
+cookies.txt
+config.local.json
+*.key
+
+# --- dados de pessoas dos grupos (mensagens, participantes, ids de grupo) ---
+ranking.json
+estado.json
+diagnostico/
+erros.log
+*.log
+
+# --- arquivos que o bot gera sozinho ---
+temporarios/
+midia/
+node_modules/
+
+# --- coisas só do seu PC ---
+docs/superpowers/
+*.lnk
+.claude/settings.local.json
+.env
