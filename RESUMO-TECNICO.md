@@ -209,18 +209,3 @@ guia do usuário (`LEIA-ME.txt`) e changelog acessível pelo próprio bot (`!nov
 `Engenharia reversa` · `Depuração por logs` · `Otimização de desempenho` ·
 `Desenvolvimento assistido por IA` · `Documentação técnica` · `Iteração com usuários`
 
----
-
-## 7. Observações para a candidatura
-
-- **Seja honesto sobre o papel da IA:** o projeto não treina modelos de IA; o diferencial
-  para a vaga é o **uso de agentes de IA como ferramenta de engenharia** e a capacidade de
-  validar, depurar e assumir o resultado. Na entrevista, prepare um exemplo concreto
-  (ex.: o diagnóstico das stanzas `<status>`) mostrando como você conduziu a IA e verificou a solução.
-- Para fortalecer o lado "IA", um próximo passo natural seria integrar um modelo ao bot
-  (ex.: legenda/descrição automática de imagens, classificação de conteúdo ou comandos em
-  linguagem natural via API de LLM).
-- Os números citados vêm do próprio projeto (`ranking.json`, changelog). Antes de enviar,
-  confirme se quer divulgar o volume de usuários e evite citar nomes de grupos ou pessoas.
-- O uso do Baileys é uma integração **não oficial** com o WhatsApp; se perguntarem, mencione
-  que o projeto é pessoal e que você documentou esse risco no guia do usuário.
